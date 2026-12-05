@@ -13,6 +13,8 @@
   <meta property="og:url" content="https://hierjetzt.social/">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="waitlist.js" defer></script>
   <!-- Placeholder while the full landing page is being reviewed (draft in ../landing-entwurf/).
        Same look as the app's login screen: logo, wordmark, claim. -->
   <style>
@@ -29,7 +31,7 @@
     .brand img { width: 52px; height: 52px; }
     h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0; }
     .claim { color: #8f60ff; font-size: 19px; font-weight: 600; line-height: 1.25; margin: 10px 0 0; }
-    .soon { margin: 36px 0 0; color: #9982ff; font-size: 15px; }
+    .soon { margin: 36px 0 16px; color: #9982ff; font-size: 15px; }
     footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: #9982ff; }
     footer a { color: inherit; }
   </style>
@@ -40,7 +42,70 @@
     <div class="brand"><img src="img/logo.svg" alt=""><h1>hierjetzt</h1></div>
     <p class="claim">privacy first<br>hyper-local social network</p>
     <p class="soon">Demnächst auch bei dir.</p>
+    <button type="button" class="cta" data-open-waitlist>Auf die Warteliste</button>
   </main>
+  <dialog class="wl" aria-labelledby="wl-title">
+    <button type="button" class="wl-close" aria-label="Schließen" data-close>×</button>
+    <form class="wl-form" novalidate data-api="https://kiddytasker.tail4d20f6.ts.net/api/waitlist">
+      <h2 id="wl-title">Auf die Warteliste</h2>
+      <p class="wl-lead">Drei Angaben, dann bist du drauf. Wir schreiben dir, sobald du einchecken kannst.</p>
+
+      <label for="wl-name">Vorname</label>
+      <input id="wl-name" name="firstName" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="wl-name-err">
+      <p class="err" id="wl-name-err" aria-live="polite"></p>
+
+      <label for="wl-email">E-Mail</label>
+      <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="wl-email-err">
+      <p class="err" id="wl-email-err" aria-live="polite"></p>
+
+      <fieldset class="nets">
+        <legend>Welche Netzwerke nutzt du gerade? <span>(optional)</span></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="networks" value="instagram"><span>Instagram</span></label>
+          <label><input type="checkbox" name="networks" value="whatsapp"><span>WhatsApp</span></label>
+          <label><input type="checkbox" name="networks" value="swarm"><span>Swarm</span></label>
+          <label><input type="checkbox" name="networks" value="bereal"><span>BeReal</span></label>
+          <label><input type="checkbox" name="networks" value="snapchat"><span>Snapchat</span></label>
+          <label><input type="checkbox" name="networks" value="tiktok"><span>TikTok</span></label>
+          <label><input type="checkbox" name="networks" value="facebook"><span>Facebook</span></label>
+          <label><input type="checkbox" name="networks" value="threads"><span>Threads</span></label>
+          <label><input type="checkbox" name="networks" value="x"><span>X</span></label>
+          <label><input type="checkbox" name="networks" value="bluesky"><span>Bluesky</span></label>
+          <label><input type="checkbox" name="networks" value="mastodon"><span>Mastodon</span></label>
+          <label><input type="checkbox" name="networks" value="linkedin"><span>LinkedIn</span></label>
+          <label><input type="checkbox" name="networks" value="signal"><span>Signal</span></label>
+          <label><input type="checkbox" name="networks" value="telegram"><span>Telegram</span></label>
+        </div>
+        <label for="wl-other" class="other-label">Andere</label>
+        <input id="wl-other" name="other" type="text" maxlength="60" placeholder="z. B. Polarsteps">
+      </fieldset>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" required aria-describedby="wl-consent-err">
+        <span>Ihr dürft mir eine Mail schicken, sobald ich mitmachen kann. Austragen geht jederzeit mit einer kurzen Mail. Mehr in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</span>
+      </label>
+      <p class="err" id="wl-consent-err" aria-live="polite"></p>
+
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button type="submit" class="cta block">Eintragen</button>
+      <p class="err form-err" role="alert"></p>
+    </form>
+
+    <div class="wl-done" hidden>
+      <svg class="done-pin" viewBox="0 0 512 512" aria-hidden="true"><use href="#pin"/></svg>
+      <div class="tile kind-cafe">
+        <small>Warteliste · hierjetzt</small>
+        <strong tabindex="-1">Du bist drauf, <span class="done-name"></span>!</strong>
+        <p>Wir schreiben dir, sobald du einchecken kannst. Bring deine Freunde mit.</p>
+      </div>
+      <button type="button" class="cta block plain" data-close>Schließen</button>
+    </div>
+  </dialog>
+
   <footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 512 512"><path d="M256 0c-104.4 0-189.7 83-189.7 187.3C66.3 327.1 256 512 256 512s189.7-184.9 189.7-324.7C445.7 83 360.4 0 256 0z" fill="#8e30a7"/><path d="M209.2 192.7v-33.2a46.9 46.8 90 0 1 93.6 0v33.2" fill="none" stroke="#e3e7fb" stroke-width="20" stroke-linecap="round"/><rect x="176.2" y="181.6" width="159.6" height="129.8" rx="18" fill="#e3e7fb"/><circle cx="256" cy="236.8" r="15.1" fill="#8e30a7"/><rect x="249.1" y="239.6" width="13.8" height="35.9" rx="5" fill="#8e30a7"/></symbol>
+  </svg>
 </body>
 </html>
