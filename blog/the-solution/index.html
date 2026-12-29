@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>the solution · hierjetzt blog</title>
+    <meta name="description" content="How I built hierjetzt, a small check-in app that runs on my Raspberry Pi.">
+    <link rel="canonical" href="https://hierjetzt.social/blog/the-solution/">
+    <link rel="icon" href="/blog/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="hierjetzt blog" href="/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="the solution">
+    <meta property="og:description" content="How I built hierjetzt, a small check-in app that runs on my Raspberry Pi.">
+    <meta property="og:url" content="https://hierjetzt.social/blog/the-solution/">
+    <meta property="og:image" content="https://hierjetzt.social/img/og.png">
+  <meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data:;font-src 'self';connect-src 'self';object-src 'none';base-uri 'self';form-action 'self'; script-src 'self' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q='; style-src 'self' ;"><link rel="stylesheet" href="/blog/assets/Base.C3K6P3mM.css"></head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="page">
+      <header class="topbar">
+        <a class="label" href="/">hierjetzt</a>
+        <nav aria-label="Main">
+          <a class="label" href="/blog/">Blog</a>
+        </nav>
+      </header>
+      <main id="content">
+  <article>
+    <header class="title-block">
+      <p class="label accent"><time datetime="2026-11-25">Nov 25, 2026</time></p>
+      <h1>the solution</h1>
+      <p class="lead">How I built hierjetzt, a small check-in app that runs on my Raspberry Pi.</p>
+      <p class="tags"><span class="tag">strategy</span></p>
+    </header>
+    <div class="prose"><p>Experimenting my way forward, I built hierjetzt. And it feels like <a href="/blog/the-genesis/">the olden days</a>. Just better, since it is hosted locally. Hyper-local, really, as it runs on my Raspberry Pi.</p>
+<p>It is a small web app that you put on your home screen, no app store needed. Behind it is a Node.js server (Fastify) with a SQLite database, which is one single file. Friends join through an invitation link and sign in with a passkey: no password, no email address, no phone number.</p>
+<p><img src="/blog/images/hierjetzt-feed.svg" alt="hierjetzt on a phone: a map of Hamburg with friends on it, below it their check-ins"></p>
+<p><em>The feed, here with invented friends.</em></p>
+<p>You check in by tapping a button. There is no tracking in the background. After a week, the check-in is deleted, along with its photo, comments and likes. Photos are re-saved on upload, which removes hidden meta data such as where they were taken.</p>
+<p>The map is drawn with MapLibre, using OpenStreetMap data from OpenFreeMap. The Pi fetches and caches it, so the map service never sees my friends’ phones. Nearby places come from Photon, a search service run by komoot in Germany, and the Pi rounds the location to about 100 metres before asking.</p>
+<p>It isn’t completely local, though. Tailscale connects the Pi to the internet, but can’t read what passes through. Notifications travel via Apple or Google, with their content encrypted. And every night, my computer makes a backup, which is kept for seven days.</p>
+<p>There you have it.</p>
+</div>
+  </article>
+  <nav class="post-nav" aria-label="More posts">
+      <a class="last" href="/blog/the-genesis/" rel="prev"><span class="label">← Last post</span><span class="name">the genesis</span></a>
+      
+    </nav><p class="back"><a class="link" href="/blog/">All posts</a></p>
+</main>
+      <footer class="foot">
+        <span class="small">andreas anderssohn</span>
+        <span class="links">
+          <a class="link small" href="/impressum.html">Impressum</a>
+          <a class="link small" href="/datenschutz.html">Datenschutz</a>
+          <a class="link small" href="/blog/rss.xml">RSS</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
