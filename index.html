@@ -35,6 +35,9 @@
     h1 { font-size: 56px; letter-spacing: -0.04em; line-height: 1; margin: 0; }
     .claim { color: var(--color-text); font-size: 19px; line-height: 1.25; margin: 10px 0 0; }
     .soon { margin: 36px 0 16px; color: var(--color-muted); font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .actions .cta { justify-content: center; }
+    @media (max-width: 420px) { .actions { flex-direction: column; } }
     footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--color-muted); }
     footer a { color: inherit; }
   </style>
@@ -45,7 +48,10 @@
     <div class="brand"><img src="img/logo.svg" alt=""><h1>hierjetzt</h1></div>
     <p class="claim">privacy first<br>hyper-local social network</p>
     <p class="soon">Demnächst auch bei dir.</p>
-    <button type="button" class="cta" data-open-waitlist>Auf die Warteliste</button>
+    <div class="actions">
+      <button type="button" class="cta" data-open-waitlist>Auf die Warteliste</button>
+      <a class="cta secondary" href="blog/">Zum Blog</a>
+    </div>
   </main>
   <dialog class="wl" aria-labelledby="wl-title">
     <button type="button" class="wl-close" aria-label="Schließen" data-close>×</button>
@@ -106,7 +112,7 @@
     </div>
   </dialog>
 
-  <footer><a href="blog/">Blog</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+  <footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pin" viewBox="0 0 512 512"><path d="M256 0c-104.4 0-189.7 83-189.7 187.3C66.3 327.1 256 512 256 512s189.7-184.9 189.7-324.7C445.7 83 360.4 0 256 0z" fill="#8e30a7"/><path d="M209.2 192.7v-33.2a46.9 46.8 90 0 1 93.6 0v33.2" fill="none" stroke="#e3e7fb" stroke-width="20" stroke-linecap="round"/><rect x="176.2" y="181.6" width="159.6" height="129.8" rx="18" fill="#e3e7fb"/><circle cx="256" cy="236.8" r="15.1" fill="#8e30a7"/><rect x="249.1" y="239.6" width="13.8" height="35.9" rx="5" fill="#8e30a7"/></symbol>
   </svg>

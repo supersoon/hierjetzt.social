@@ -18,10 +18,12 @@ a { text-decoration: underline 1px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 2px; }
 .brand { text-decoration: none; }
 
-/* Buttons: ink, no shadow */
+/* Buttons: ink, no shadow, no arrow; .secondary is the outlined one */
 .cta, .cta:hover { box-shadow: none; }
-.cta { color: var(--color-on-ink); font-weight: var(--font-weight-medium); }
-.cta::after { background: var(--color-on-ink); color: var(--color-ink); }
+.cta { color: var(--color-on-ink); font-weight: var(--font-weight-medium); padding: 16px 26px; }
+.cta::after { display: none; }
+.cta.secondary { background: transparent; color: var(--color-ink); border: var(--size-line-strong) solid var(--color-ink); text-decoration: none; }
+.cta.secondary:hover { background: var(--color-surface-2); }
 
 /* Waiting list dialog */
 .wl { border: var(--size-line-strong) solid var(--color-ink); border-radius: var(--radius); box-shadow: none; }
