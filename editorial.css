@@ -1,0 +1,46 @@
+/* Editorial look for the landing page, Impressum and Datenschutz, so they match the blog.
+   Load after style.css and system/tokens.css. Role tokens only.
+   system/tokens.css is a copy: update it with `npm run design` in ../blog, never by hand. */
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("fonts/geist-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 500; font-display: swap; src: url("fonts/geist-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("fonts/geist-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --color-surface: var(--color-bg);
+  --color-primary: var(--color-ink);
+  --color-muted-text: var(--color-muted);
+  --radius-btn: var(--radius);
+}
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans), system-ui, sans-serif; }
+h1, h2, h3, .brand { font-weight: var(--font-weight-semibold); }
+a { text-decoration: underline 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+.brand { text-decoration: none; }
+
+/* Buttons: ink, no shadow */
+.cta, .cta:hover { box-shadow: none; }
+.cta { color: var(--color-on-ink); font-weight: var(--font-weight-medium); }
+.cta::after { background: var(--color-on-ink); color: var(--color-ink); }
+
+/* Waiting list dialog */
+.wl { border: var(--size-line-strong) solid var(--color-ink); border-radius: var(--radius); box-shadow: none; }
+.wl::backdrop { background: color-mix(in srgb, var(--color-scrim) 55%, transparent); }
+.wl label, .nets legend, .nets .other-label { font-weight: var(--font-weight-medium); }
+.wl-close, .wl input[type=text], .wl input[type=email], .chips span { border-radius: var(--radius); }
+.wl input[type=text], .wl input[type=email] { background: var(--color-field-bg); border-color: var(--color-muted); }
+.wl input::placeholder { color: var(--color-muted); opacity: 1; }
+.chips span { font-weight: var(--font-weight-medium); }
+.chips input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); transform: none; }
+.chips input:checked + span::before { color: inherit; }
+.consent { font-weight: var(--font-weight-regular) !important; }
+.wl-done .tile { background: var(--color-surface-2); color: var(--color-ink); border-radius: var(--radius); }
+.wl-done .tile strong { font-weight: var(--font-weight-semibold); }
+
+/* Impressum, Datenschutz: same width and header line as the blog */
+.top { max-width: calc(var(--size-content) + 2 * var(--spacing-5)); margin: 0 auto; padding: 0 var(--spacing-5); }
+.top .brand { flex: 1; min-height: 56px; border-bottom: var(--size-line) solid var(--color-line-strong); }
+.legal { max-width: calc(var(--size-content) + 2 * var(--spacing-5)); padding: var(--spacing-8) var(--spacing-5) 60px; color: var(--color-text); }
+.legal h1, .legal h2, .legal a, .legal strong { color: var(--color-ink); }
+.legal h1 { font-size: var(--text-h1); line-height: var(--leading-h1); letter-spacing: var(--tracking-display); }
+.legal .muted { font-size: var(--text-sm); }

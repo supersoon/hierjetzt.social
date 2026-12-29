@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>hierjetzt · demnächst auch bei dir</title>
   <meta name="description" content="hierjetzt: privacy first, hyper-local social network. Demnächst auch bei dir.">
-  <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3f2a6e" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="hierjetzt">
   <meta property="og:description" content="privacy first, hyper-local social network. Demnächst auch bei dir.">
   <meta property="og:image" content="https://hierjetzt.social/img/og.png">
@@ -14,25 +15,27 @@
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="system/tokens.css">
+  <link rel="stylesheet" href="editorial.css">
   <script src="waitlist.js" defer></script>
   <!-- Placeholder while the full landing page is being reviewed (draft in ../landing-entwurf/).
-       Same look as the app's login screen: logo, wordmark, claim. -->
+       Same look as the blog (Editorial design system). -->
   <style>
     html, body { margin: 0; height: 100%; }
     body {
       display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%;
-      background: #ffffff; color: #1d0055; text-align: center;
-      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      font-size: 16px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
     main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     .illu { width: min(280px, 70vw); height: auto; margin: 0 0 20px; }
     .brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .brand img { width: 52px; height: 52px; }
-    h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0; }
-    .claim { color: #8f60ff; font-size: 19px; font-weight: 600; line-height: 1.25; margin: 10px 0 0; }
-    .soon { margin: 36px 0 16px; color: #9982ff; font-size: 15px; }
-    footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: #9982ff; }
+    h1 { font-size: 56px; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+    .claim { color: var(--color-text); font-size: 19px; line-height: 1.25; margin: 10px 0 0; }
+    .soon { margin: 36px 0 16px; color: var(--color-muted); font-size: 15px; }
+    footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--color-muted); }
     footer a { color: inherit; }
   </style>
 </head>
