@@ -34,7 +34,7 @@
     <div class="prose"><p>Experimenting my way forward, I built hierjetzt. And it feels like <a href="/blog/the-genesis/">the olden days</a>. Just better, since it is hosted locally. Hyper-local, really, as it runs on my Raspberry Pi.</p>
 <p>It is a small web app that you put on your home screen, no app store needed. Behind it is a Node.js server (Fastify) with a SQLite database, which is one single file. Friends join through an invitation link and sign in with a passkey: no password, no email address, no phone number.</p>
 <p><img src="/blog/images/hierjetzt-feed.svg" alt="hierjetzt on a phone: a map of Hamburg with friends on it, below it their check-ins"></p>
-<p><em>The feed, here with invented friends.</em></p>
+<p><em>The feed, here with invented friends. Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></em></p>
 <p>You check in by tapping a button. There is no tracking in the background. After a week, the check-in is deleted, along with its photo, comments and likes. Photos are re-saved on upload, which removes hidden meta data such as where they were taken.</p>
 <p>The map is drawn with MapLibre, using OpenStreetMap data from OpenFreeMap. The Pi fetches and caches it, so the map service never sees my friends’ phones. Nearby places come from Photon, a search service run by komoot in Germany, and the Pi rounds the location to about 100 metres before asking.</p>
 <p>It isn’t completely local, though. Tailscale connects the Pi to the internet, but can’t read what passes through. Notifications travel via Apple or Google, with their content encrypted. And every night, my computer makes a backup, which is kept for seven days.</p>
