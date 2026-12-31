@@ -36,7 +36,7 @@
       font-size: 16px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .intro-top { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     .illu { width: min(280px, 70vw); height: auto; margin: 0 0 20px; }
     .brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .brand img { width: 52px; height: 52px; }
@@ -48,7 +48,9 @@
     @media (max-width: 420px) { .actions { flex-direction: column; } }
     footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--color-muted); }
     footer a { color: inherit; }
-    main { min-height: calc(100svh - 72px); box-sizing: border-box; flex: none; }
+    footer .weight { margin: 8px 0 0; }
+    main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .intro-top { min-height: calc(100svh - 72px); box-sizing: border-box; }
     .about { width: 100%; max-width: 640px; box-sizing: border-box; padding: 40px 24px 32px; text-align: left; color: var(--color-text); }
     .about h2 { color: var(--color-ink); font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
     .about section + section { margin-top: 48px; }
@@ -59,15 +61,16 @@
 </head>
 <body>
   <main>
+    <div class="intro-top">
     <img class="illu" src="img/cafe.webp" alt="" width="640" height="640">
     <div class="brand"><img src="img/logo.svg" alt=""><h1>hierjetzt</h1></div>
-    <p class="claim">privacy first<br>hyper-local social network</p>
+    <p class="claim" lang="en">privacy first<br>hyper-local social network</p>
     <p class="soon">Demnächst auch bei dir.</p>
     <div class="actions">
       <button type="button" class="cta" data-open-waitlist>Auf die Warteliste</button>
       <a class="cta secondary" href="blog/">Zum Blog</a>
     </div>
-  </main>
+    </div>
   <div class="about">
     <section>
       <h2>Die Check-in-App nur für Freunde</h2>
@@ -96,6 +99,7 @@
       <p>Nichts. hierjetzt ist ein privates, nicht kommerzielles Projekt und noch in der Beta-Phase.</p>
     </section>
   </div>
+  </main>
 
   <dialog class="wl" aria-labelledby="wl-title">
     <button type="button" class="wl-close" aria-label="Schließen" data-close>×</button>
@@ -156,7 +160,7 @@
     </div>
   </dialog>
 
-  <footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://kiddytasker.tail4d20f6.ts.net/nutzung.html">Nutzungsbedingungen</a></footer>
+  <footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://kiddytasker.tail4d20f6.ts.net/nutzung.html">Nutzungsbedingungen</a><p class="weight">Diese Seite: rund 120 KB, etwa 0,02 g CO₂ pro Aufruf (geschätzt)</p></footer>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pin" viewBox="0 0 512 512"><path d="M256 0c-104.4 0-189.7 83-189.7 187.3C66.3 327.1 256 512 256 512s189.7-184.9 189.7-324.7C445.7 83 360.4 0 256 0z" fill="#8e30a7"/><path d="M209.2 192.7v-33.2a46.9 46.8 90 0 1 93.6 0v33.2" fill="none" stroke="#e3e7fb" stroke-width="20" stroke-linecap="round"/><rect x="176.2" y="181.6" width="159.6" height="129.8" rx="18" fill="#e3e7fb"/><circle cx="256" cy="236.8" r="15.1" fill="#8e30a7"/><rect x="249.1" y="239.6" width="13.8" height="35.9" rx="5" fill="#8e30a7"/></symbol>
   </svg>
