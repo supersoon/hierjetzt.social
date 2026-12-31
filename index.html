@@ -31,7 +31,7 @@
   <style>
     html, body { margin: 0; height: 100%; }
     body {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%;
+      display: flex; flex-direction: column; align-items: center; min-height: 100%;
       text-align: center;
       font-size: 16px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -48,6 +48,13 @@
     @media (max-width: 420px) { .actions { flex-direction: column; } }
     footer { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--color-muted); }
     footer a { color: inherit; }
+    main { min-height: calc(100svh - 72px); box-sizing: border-box; flex: none; }
+    .about { width: 100%; max-width: 640px; box-sizing: border-box; padding: 40px 24px 32px; text-align: left; color: var(--color-text); }
+    .about h2 { color: var(--color-ink); font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .about section + section { margin-top: 48px; }
+    .about h3 { color: var(--color-ink); font-size: 17px; line-height: 1.3; margin: 24px 0 4px; }
+    .about p { margin: 0 0 12px; font-size: 17px; line-height: 1.55; }
+    .about a { color: var(--color-ink); }
   </style>
 </head>
 <body>
@@ -61,6 +68,35 @@
       <a class="cta secondary" href="blog/">Zum Blog</a>
     </div>
   </main>
+  <div class="about">
+    <section>
+      <h2>Die Check-in-App nur für Freunde</h2>
+      <p>Mit hierjetzt zeigst du deinen Freunden, wo du gerade bist: im Café, im Park, am Bahnsteig. Wer in der Nähe ist, kommt vorbei oder schreibt einen Satz drunter. Und wen du selten siehst, der bekommt trotzdem mit, was bei dir los ist.</p>
+    </section>
+    <section>
+      <h2>Standort teilen, ohne Tracking</h2>
+      <h3>Nur auf Knopfdruck</h3>
+      <p>Die App fragt deinen Standort nur ab, wenn du eincheckst. Im Hintergrund läuft nichts mit.</p>
+      <h3>Nur für Freunde</h3>
+      <p>Rein kommt man nur per Einladung, Freundschaft gilt in beide Richtungen. Keine Follower, keine Suche nach Fremden.</p>
+      <h3>Nach einer Woche wieder weg</h3>
+      <p>Danach wird dein Check-in gelöscht. Wenn du magst, bleibt er bis zu vier Wochen.</p>
+      <h3>Server in Deutschland</h3>
+      <p>Keine Werbung, keine Analyse, kein Verkauf von Daten. Die Karten kommen von OpenStreetMap.</p>
+    </section>
+    <section>
+      <h2>Fragen und Antworten</h2>
+      <h3>Ist hierjetzt eine Alternative zu Swarm?</h3>
+      <p>Das Einchecken funktioniert ähnlich, aber ohne Punkte, Ranglisten und Werbung. Warum ich Swarm verlassen habe, steht <a href="blog/the-genesis/" hreflang="en">im Blog (auf Englisch)</a>.</p>
+      <h3>Brauche ich eine Telefonnummer?</h3>
+      <p>Nein. Du meldest dich mit einem Passkey an, ohne Passwort, E-Mail-Adresse oder Telefonnummer. Nur für die Warteliste brauchen wir deine E-Mail.</p>
+      <h3>Gibt es hierjetzt im App Store?</h3>
+      <p>Nein. hierjetzt ist eine Web-App, die du auf deinen Home-Bildschirm legst.</p>
+      <h3>Was kostet hierjetzt?</h3>
+      <p>Nichts. hierjetzt ist ein privates, nicht kommerzielles Projekt und noch in der Beta-Phase.</p>
+    </section>
+  </div>
+
   <dialog class="wl" aria-labelledby="wl-title">
     <button type="button" class="wl-close" aria-label="Schließen" data-close>×</button>
     <form class="wl-form" novalidate data-api="https://kiddytasker.tail4d20f6.ts.net/api/waitlist">
