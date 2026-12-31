@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hierjetzt.social/sitemap.xml
+Sitemap: https://hierjetzt.social/blog/sitemap.xml
